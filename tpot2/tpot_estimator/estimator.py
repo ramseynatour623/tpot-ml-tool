@@ -773,7 +773,8 @@ class TPOTEstimator(BaseEstimator):
                 self.evaluated_individuals = pd.concat([self.evaluated_individuals, df], ignore_index=True)
             else:
                 print("WARNING NO OPTUNA TRIALS COMPLETED")
-            tpot2.utils.get_pareto_frontier(self.evaluated_individuals, column_names=self.objective_names, weights=self.objective_function_weights, invalid_values=["TIMEOUT","INVALID"])
+        
+        tpot2.utils.get_pareto_frontier(self.evaluated_individuals, column_names=self.objective_names, weights=self.objective_function_weights, invalid_values=["TIMEOUT","INVALID"])
 
         if validation_strategy == 'reshuffled':
             best_pareto_front_idx = list(self.pareto_front.index)
